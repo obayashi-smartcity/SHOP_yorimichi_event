@@ -77,7 +77,7 @@ button { font: inherit; }
 .image-frame { margin: 0; position: relative; }
 .image-frame img { aspect-ratio: 5 / 4; object-fit: cover; border-radius: 48% 48% 12px 12px; box-shadow: var(--shadow); }
 .image-frame figcaption { position: absolute; right: -20px; bottom: 30px; padding: 10px 18px; background: var(--color-navy); color: #fff; font-family: Georgia, serif; font-style: italic; }
-.image-note { position: absolute; right: 12px; bottom: 8px; margin: 0; font-size: .68rem; letter-spacing: .05em; color: var(--color-muted2); text-shadow: 0 1px 4px rgba(0, 0, 0, .5); }
+.image-caption { position: absolute; right: 12px; bottom: 8px; margin: 0; font-size: .68rem; letter-spacing: .05em; color: var(--color-muted2); text-shadow: 0 1px 4px rgba(0, 0, 0, .5); }
 .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 40px; margin-bottom: 56px; }
 .section-heading > p { max-width: 420px; }
 .section-kicker.light { color: var(--color-gold); }

@@ -161,6 +161,7 @@ button { font: inherit; }
 /* パートナー */
 .partners {background: #fff;  }
 .partners-layout { display: grid; grid-template-columns: .75fr 1.25fr; gap: 9vw; }
+.partners-logos { display: flex; align-items: center; gap: 24px;}
 .partners-logo { width: auto; height: 200px; max-width: 100%;}
 
 /* ENTRY を見た目だけ非表示（読み上げは残す） */

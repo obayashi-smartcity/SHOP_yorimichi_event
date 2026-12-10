@@ -161,8 +161,8 @@ button { font: inherit; }
 /* パートナー */
 .partners {background: #fff;  }
 .partners-layout { display: block; }
-.partners-logos { display: flex; justify-content: center; align-items: center; gap: 24px;}
-.partners-logo { width: auto; height: 200px; max-width: 100%;}
+.partners-logos { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 32px; width: 100%;}
+.partners-logo { display: block; width: auto; height: auto; max-width: 280px; max-height: 160px; object-fit: contain;}
 
 /* ENTRY を見た目だけ非表示（読み上げは残す） */
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

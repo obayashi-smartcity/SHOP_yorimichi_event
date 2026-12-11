@@ -90,6 +90,34 @@
     return result;
   };
 
+  // カテゴリの表示順（この順番でカードを並べる）
+  const CATEGORY_ORDER = [
+    'SPECIAL PARTNER',
+    'スイーツ',
+    '本・ZINE・写真',
+    'イラスト',
+    '雑貨・クラフト',
+  ];
+
+  // 並べ替えないカテゴリ（JSONに書いた順番のまま表示する）
+  const FIXED_CATEGORIES = ['SPECIAL PARTNER'];
+
+  // カテゴリごとにまとめ、カテゴリ内だけランダムに並べ替える
+  const arrangeByCategory = (items) => {
+    const groups = new Map();
+    CATEGORY_ORDER.forEach((category) => groups.set(category, []));
+
+    items.forEach((item) => {
+      const key = item.category || '';
+      if (!groups.has(key)) groups.set(key, []); // 一覧にないカテゴリは最後に追加
+      groups.get(key).push(item);
+    });
+
+    return [...groups.entries()].flatMap(([category, list]) =>
+      FIXED_CATEGORIES.includes(category) ? list : shuffle(list)
+    );
+  };
+
   // script.js の準備ができていればすぐ、まだなら完了を待ってアニメーション対象に登録
   const applyReveal = (cards) => {
     if (window.observeReveal) {
@@ -105,7 +133,7 @@
       return res.json();
     })
     .then((data) => {
-      const cards = shuffle(data.filter((item) => item.published !== false))
+      const cards = arrangeByCategory(data.filter((item) => item.published !== false))
         .map(createCard);
       grid.replaceChildren(...cards); // 成功したときだけ置き換える
       applyReveal(cards);

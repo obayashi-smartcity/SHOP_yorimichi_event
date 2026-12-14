@@ -88,7 +88,7 @@ button { font: inherit; }
 .creator-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
 .creator-card { position: relative; padding: 18px 18px 28px; background: #fff; color: var(--color-ink); border-radius: var(--radius); box-shadow: 0 20px 50px rgba(201, 201, 201, .12); }
 .card-number { position: absolute; top: 28px; right: 30px; color: #fff; font: 700 1.25rem Georgia, serif; z-index: 1; }
-.creator-visual { aspect-ratio: 16/9; display: grid; place-items: center; border-radius: 12px; color: rgba(255,255,255,.75); font: italic 8rem Georgia, serif; overflow: hidden; }
+.creator-visual { aspect-ratio: 16/16; display: grid; place-items: center; border-radius: 12px; color: rgba(255,255,255,.75); font: italic 8rem Georgia, serif; overflow: hidden; }
 .visual-art { background: radial-gradient(circle at 70% 20%, #f1ca7c, transparent 22%), linear-gradient(145deg, #3f66b1, #c2a2d6); }
 .visual-craft { background: radial-gradient(circle at 20% 75%, #f0d6a1, transparent 25%), linear-gradient(145deg, #7a5995, #162755); }
 .visual-book { background: radial-gradient(circle at 75% 75%, #b8a0ce, transparent 23%), linear-gradient(145deg, #d6a45f, #335a9f); }

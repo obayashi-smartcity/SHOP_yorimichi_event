@@ -104,7 +104,7 @@ button { font: inherit; }
 .creator-card > a::after {content: ""; position: absolute; inset: 0; z-index: 2; border-radius: var(--radius); }
 /* タグ */
 .creator-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0 0; padding: 0; list-style: none; }
-.creator-tags li { padding: 2px 12px; border-radius: 999px; background: var(--color-pink-light); color: var(--color-rose-deep); font-size: .72rem; font-weight: 700; line-height: 1.7; letter-spacing: .05em; white-space: nowrap; }
+.creator-tags li { padding: 2px 12px; border-radius: 999px; background: #e7d5f8; color: var(--color-ink); font-size: .72rem; font-weight: 700; line-height: 1.7; letter-spacing: .05em; white-space: nowrap; }
 /* タグがあるときは category との間隔を詰める */
 .creator-tags + .category { margin-top: 10px; }
 /* ボタン */

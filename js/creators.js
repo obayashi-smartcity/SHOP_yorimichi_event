@@ -58,15 +58,33 @@
     num.className = 'card-number';
     num.textContent = String(index + 1).padStart(2, '0'); // 1 → "01"
 
-    const category = document.createElement('p');
-    category.className = 'category';
-    category.textContent = item.category || '';
+    // カテゴリ（空欄なら作成しない）
+    const category = item.category?.trim()
+      ? document.createElement('p')
+      : null;
 
+    if (category) {
+      category.className = 'category';
+      category.textContent = item.category.trim();
+    }
+
+    // 出店者名・役割
     const h3 = document.createElement('h3');
-    h3.append(item.role || '', document.createElement('br'), item.name || '');
 
-    const desc = document.createElement('p');
-    desc.textContent = item.description || '';
+    if (item.role?.trim()) {
+      h3.append(item.role.trim(), document.createElement('br'));
+    }
+
+    h3.append(item.name || '');
+
+    // 説明文（空欄なら作成しない）
+    const desc = item.description?.trim()
+      ? document.createElement('p')
+      : null;
+
+    if (desc) {
+      desc.textContent = item.description.trim();
+    }
 
     const link = document.createElement('a');
     link.href = item.link || '#entry';
@@ -92,7 +110,9 @@
 
   // カテゴリの表示順（この順番でカードを並べる）
   const CATEGORY_ORDER = [
-    'SPECIAL PARTNER',
+    'SPECIAL PARTNER（チョコレート）',
+    'SPECIAL PARTNER（雑貨）',
+    'SPECIAL PARTNER（本）',
     'スイーツ',
     '本・ZINE・写真',
     'イラスト',

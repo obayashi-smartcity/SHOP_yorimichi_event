@@ -89,9 +89,8 @@
     const link = document.createElement('a');
     link.href = item.link || '#entry';
     link.innerHTML = '詳しく見る <span>→</span>';
-    // 変更前
-    // article.append(num, createVisual(item), category, h3, desc, link);
-    // 変更後（タグがない場合は null になるので filter で除外）
+    link.target = '_blank';               // 別タブで開く
+    link.rel = 'noopener';
     const tags = createTags(item.tags);
     article.append(...[num, createVisual(item), tags, category, h3, desc, link].filter(Boolean));
 

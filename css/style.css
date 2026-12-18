@@ -155,7 +155,7 @@ button { font: inherit; }
 .info-list div:nth-child(1) dd,.info-list div:nth-child(2) dd { font-size: 1.35rem; font-weight: 600;}
 /* 地図 */
 .info-map { margin-top: 24px; }
-.info-map iframe { display: block; width: 100%; aspect-ratio: 3 / 5; border: 0; border-radius: var(--radius); box-shadow: var(--shadow); }
+.info-map iframe { display: block; width: 100%; height: auto; aspect-ratio: 3 / 5; border: 0; border-radius: var(--radius); box-shadow: var(--shadow); }
 .info-map-link { display: inline-block; margin-top: 12px; font-size: .84rem; font-weight: 700; color: var(--color-rose-deep); }
 
 /* パートナー */
@@ -282,7 +282,7 @@ button { font: inherit; }
   .join-note { align-items: flex-start; }
   .join-note br { display: none; }
   .info-list div { grid-template-columns: 86px 1fr; gap: 14px; }
-  .info-map iframe { aspect-ratio: 4 / 3; }
+  .info-map iframe { height: 300px; aspect-ratio: auto; }
   .partners-layout { grid-template-columns: 1fr; }
   .partners-logos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; justify-items: center; align-items: center;}
   .partners-logo { max-width: 100%; max-height: 100px; }

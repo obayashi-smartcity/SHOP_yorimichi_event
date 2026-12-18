@@ -190,6 +190,37 @@ button { font: inherit; }
 .reveal { opacity: 0; transform: translateY(26px); transition: opacity .75s ease, transform .75s ease; }
 .reveal.is-visible { opacity: 1; transform: none; }
 
+/* 来場登録ボタンの吹き出し */
+/* ボタンを包む箱：ボタンと同じ大きさ・同じ位置になるようにする */
+.cta-wrap { position: relative; display: inline-block; vertical-align: top; }
+.cta-wrap > .button { margin: 0; }
+/* 出店者・当日の流れ：元のボタンの「中央寄せ＋上40px」を箱に移す */
+.cta-wrap--center { display: block; width: fit-content; margin: 40px auto 0; }
+
+/* 吹き出し本体：absoluteで浮かせるので、周りのレイアウトに影響しない */
+.cta-bubble { position: absolute; z-index: 5; top: 50%; left: calc(100% + 22px); transform: translateY(-50%); width: max-content; max-width: min(460px, calc(50vw - 180px)); padding: 14px 48px 14px 22px; background: #0e1642; border: 1.5px solid var(--color-gold); border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.3); color: #fff; text-align: left; line-height: 1.5; letter-spacing: .02em; }
+/* .cta-bubble[hidden] { display: none; } */
+
+/* しっぽ（PC：左向き） */
+.cta-bubble::before { content: ""; position: absolute; top: 50%; left: -9px; width: 16px; height: 16px; background: inherit; border-left: 1.5px solid var(--color-gold); border-bottom: 1.5px solid var(--color-gold); transform: translateY(-50%) rotate(45deg); }
+
+/* ENTRYだけ：ボタンの下から出す（右端そろえ・しっぽ上向き） */
+.cta-wrap--bottom .cta-bubble { top: calc(100% + 18px); left: auto; right: 0; transform: none; max-width: min(460px, calc(100vw - 48px)); }
+.cta-wrap--bottom .cta-bubble::before { top: -9px; left: auto; right: 132px; border-bottom: 0; border-top: 1.5px solid var(--color-gold); transform: rotate(45deg); }
+
+/* 閉じるボタン */
+/* .cta-bubble__close { position: absolute; top: 8px; right: 8px; width: 32px; height: 32px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #fff; font-size: 1.4rem; line-height: 1; cursor: pointer; }
+.cta-bubble__close:hover, .cta-bubble__close:focus-visible { background: rgba(255,255,255,.12); } */
+
+/* 中身の文字 */
+.cta-bubble__head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0 0 4px; font-size: .85rem; font-weight: 700; }
+.cta-bubble__label { padding: 2px 10px; border-radius: 3px; background: linear-gradient(180deg, #f7dc9c, #e0b45e); color: var(--color-ink); font-size: .8rem; }
+.cta-bubble__item { margin: 0; font-size: clamp(1.05rem, 1.6vw, 1.3rem); font-weight: 800; }
+.cta-bubble__limit { margin: 2px 0 0; color: var(--color-gold); font-size: 1rem; font-weight: 800; }
+.cta-bubble__note { margin: 4px 0 0; font-size: .75rem; opacity: .85; }
+
+/* タブレット以下：右側に入りきらないので、ENTRY以外はボタンの下に置く */
+
 /* タブレット表示 */
 @media (max-width: 980px) {
   :root { --header-height: 70px; }
@@ -208,6 +239,12 @@ button { font: inherit; }
   .flow-list { grid-template-columns: repeat(2, 1fr); }
   .flow-list li:nth-child(2) { border-right: 1px solid #d8d8e2; }
   .info-layout { gap: 6vw; }
+
+  .cta-wrap:not(.cta-wrap--bottom) .cta-bubble { position: relative; top: auto; left: auto; transform: none; width: auto; max-width: min(520px, calc(100vw - 48px)); margin-top: 18px; }
+  .cta-wrap:not(.cta-wrap--bottom) .cta-bubble::before { top: -9px; left: 132px; border-bottom: 0; border-top: 1.5px solid var(--color-gold); transform: rotate(45deg); }
+  .cta-wrap--center > .button { margin-inline: auto; }            /* ボタンは中央のまま */
+  .cta-wrap--center .cta-bubble::before { left: calc(50% - 8px); } /* しっぽも中央 */
+
 }
 
 /* スマートフォン表示 */
@@ -256,5 +293,13 @@ button { font: inherit; }
   .footer-inner { grid-template-columns: 1fr; text-align: center; }
   .footer-brand, .footer-inner nav { justify-content: center; flex-wrap: wrap; }
   .footer-inner > p { grid-column: auto; }
+  
+  .cta-wrap { display: block; width: 100%; }
+  .cta-wrap:not(.cta-wrap--bottom) .cta-bubble { max-width: none; }
+  .cta-wrap.cta-wrap--bottom .cta-bubble { position: relative; top: auto; right: auto; max-width: none; margin-top: 18px; }
+  .cta-wrap:not(.cta-wrap--bottom) .cta-bubble::before,
+  .cta-wrap--bottom .cta-bubble::before { left: calc(50% - 8px); right: auto; }
+  .cta-bubble { padding: 12px 40px 12px 16px; }
+  .cta-bubble__item { font-size: 1rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } .reveal { opacity: 1; transform: none; } }

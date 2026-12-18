@@ -75,4 +75,26 @@ window.addEventListener('DOMContentLoaded', () => {
 
   window.observeReveal = observeReveal;
   document.dispatchEvent(new Event('reveal:ready')); // 準備完了を知らせる
+
+  // 来場登録ボタン（main内）に吹き出しを付ける
+  const bubbleTemplate = document.getElementById('cta-bubble-template');
+  if (bubbleTemplate) {
+    document.querySelectorAll('main .button-primary').forEach((button) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'cta-wrap';
+      // 中央寄せボタン（出店者・当日の流れ）
+      if (button.matches('.creators-button, .flow-button')) wrap.classList.add('cta-wrap--center');
+      // ENTRYのボタンは吹き出しを下に出す
+      if (button.closest('.entry')) wrap.classList.add('cta-wrap--bottom');
+      button.before(wrap);
+      wrap.append(button, bubbleTemplate.content.cloneNode(true));
+    });
+    // ×ボタンで、その吹き出しだけ閉じる
+    // document.addEventListener('click', (event) => {
+    //   const close = event.target.closest('.cta-bubble__close');
+    //   if (!close) return;
+    //   close.closest('.cta-bubble').hidden = true;
+    // });
+  }
+
 });
